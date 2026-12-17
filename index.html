@@ -79,7 +79,7 @@ function loadImg(src){
     const i=new Image();
     i.crossOrigin='anonymous';
     i.onload=()=>res(i);
-    i.onerror=()=>rej(new Error('Could not load '+src+' — تأكد من وجود الصورة بنفس الاسم داخل مجلد assets'));
+    i.onerror=()=>rej(new Error('Could not load '+src+' — تأكد من وجود الصورة بنفس الاسم في المستودع'));
     i.src=src;
   });
 }
@@ -406,9 +406,9 @@ muteBtn.addEventListener('click',()=>{
 });
 
 Promise.all([
-  loadImg('assets/bg.png'),
-  loadImg('assets/sprite.png'),
-  loadImg('assets/frame.png')
+  loadImg('IMG_6296.png'),
+  loadImg('Photoroom_\u0662\u0660\u0662\u0666\u0661\u0662\u0661\u0667_\u0660\u0664\u0662\u0661\u0664\u0663.png'),
+  loadImg('Photoroom_\u0662\u0660\u0662\u0666\u0661\u0662\u0661\u0667_\u0661\u0662\u0663\u0665\u0664\u0665.png')
 ]).then(([bg, sp, fr])=>{
   bgImg=bg;
   spriteCvs=removeBg(sp,'white');
